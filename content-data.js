@@ -2317,4 +2317,1125 @@ function buildBatch2Schedule() {
   return schedule;
 }
 
-module.exports = { WORDS, GRAMMAR, MYTHS, buildSchedule, buildBatch2Schedule };
+// ─────────────────────────────────────────────
+// BATCH 3 — WORDS (60) — Advanced philosophical, aesthetic, and scientific
+// All entries are UNIQUE — none repeat Batches 1 or 2.
+// ─────────────────────────────────────────────
+const WORDS_B3 = [
+  ['nirvikalpa',    'निर्विकल्प',       'nirvikalpa',      'awareness without any mental category or concept',
+   'What exists when every thought stops?',
+   'Awareness that holds no category or concept.',
+   'No label. No comparison. Just pure knowing.',
+   'This is what you already are.'],
+
+  ['svaprakasha',   'स्वप्रकाश',        'svaprakāśa',      'self-luminous · needing no external light to be known',
+   'What illuminates the mind?',
+   'Consciousness that lights itself — needing no other.',
+   'The sun does not need a lamp. Neither do you.',
+   'You are the light that sees.'],
+
+  ['mithya',        'मिथ्या',           'mithyā',          'neither real nor unreal · the status of the apparent world',
+   'Is the world real or an illusion?',
+   'Sanskrit says neither. It calls the world apparent.',
+   'Not non-existent — just not independently real.',
+   'Like a dream that matters while you are in it.'],
+
+  ['panchakosha',   'पञ्चकोश',          'pañcakośa',       'five sheaths covering the Self · each subtler than the last',
+   'What covers the light of the Self?',
+   'Five layers — body, breath, mind, intellect, bliss.',
+   'Each sheath is real. None of them is you.',
+   'Peel back. Find what remains.'],
+
+  ['satchidananda', 'सच्चिदानन्द',      'saccidānanda',    'being · consciousness · bliss — not three, but one',
+   'Sanskrit collapses three truths into one word.',
+   'Existence, awareness, and joy — not separate.',
+   'What is real is conscious. What is conscious is joyful.',
+   'You are all three at once.'],
+
+  ['antaryamin',    'अन्तर्यामिन्',     'antaryāmin',      'the inner ruler — the Self that dwells within all things',
+   'What holds the universe together from inside?',
+   'The inner ruler — present in earth, water, fire, mind.',
+   'Not distant. Not abstract. Already here.',
+   'The deepest you is the universal you.'],
+
+  ['kutastha',      'कूटस्थ',           'kūṭastha',        'the immovable · the anvil-Self unchanged by all that strikes it',
+   'What never moves, even as everything changes?',
+   'The anvil — struck by all, changed by nothing.',
+   'Awareness remains while thoughts rise and fall.',
+   'The still point at the center of all motion.'],
+
+  ['aparoksha',     'अपरोक्ष',          'aparokṣa',        'direct knowing · not mediated by any instrument or inference',
+   'Can you know something without thinking about it?',
+   'Aparoksha is knowing without a step in between.',
+   'Not through logic or tradition — directly.',
+   'The difference between reading and tasting.'],
+
+  ['sakshatkara',   'साक्षात्कार',      'sākṣātkāra',      'direct realization · face-to-face with truth itself',
+   'When does knowing become transformation?',
+   'Sakshatkara is meeting truth without a veil.',
+   'Not belief — direct encounter with what is real.',
+   'It changes you in the meeting.'],
+
+  ['pratibha',      'प्रतिभा',          'pratibhā',        'sudden illumination · the flash that precedes all creation',
+   'Where does a great idea truly come from?',
+   'Sanskrit names the flash before the thought.',
+   'Not effort — sudden clarity arriving whole.',
+   'The source of every true insight.'],
+
+  ['rasa',          'रस',               'rasa',            'aesthetic flavor · the essential emotion a work awakens',
+   'What does great art actually do to you?',
+   'Rasa is the flavor an experience leaves in the heart.',
+   'Nine essences: love, courage, laughter, grief, wonder.',
+   'The best art does not describe — it transmits.'],
+
+  ['bhava',         'भाव',              'bhāva',           'emotional state · the depth that transforms the one who feels',
+   'What separates emotion from shallow reaction?',
+   'Bhava is the state that changes the one who feels it.',
+   'Not a reaction — a dwelling, a becoming.',
+   'Real feeling transforms. Shallow feeling passes.'],
+
+  ['sahridaya',     'सहृदय',            'sahṛdaya',        'one with a cultivated heart · capable of true aesthetic response',
+   'Who can truly receive a great poem?',
+   'The sahridaya — one whose heart has been trained to feel.',
+   'Sensitivity is not weakness. It is a discipline.',
+   'Beauty needs a prepared receiver.'],
+
+  ['anubhava',      'अनुभव',            'anubhava',        'direct lived experience · not theory but what you have lived',
+   'What is the difference between knowing and having lived it?',
+   'Anubhava is knowledge that the body remembers.',
+   'Not borrowed wisdom — your own encounter with truth.',
+   'Only anubhava can transmit itself.'],
+
+  ['svabhavika',    'स्वाभाविक',        'svābhāvika',      'arising naturally from one\'s own being · effortless and intrinsic',
+   'What is the most powerful thing you can do?',
+   'What arises naturally from your own deepest nature.',
+   'Not forced or performed — intrinsic.',
+   'The best expression of a life is svabhavika.'],
+
+  ['arthapatti',    'अर्थापत्ति',       'arthāpatti',      'presumption · knowing what must be true from what cannot be denied',
+   'Can you know something without being told?',
+   'If Devadatta is alive but not home — he is outside.',
+   'No one said so. The situation demands it.',
+   'Some truths arrive by necessity, not testimony.'],
+
+  ['anupalabdhi',   'अनुपलब्धि',        'anupalabdhi',     'absence as valid knowledge · knowing by what is not there',
+   'How do you know there is no elephant in this room?',
+   'You look. It is absent. That is knowledge too.',
+   'Absence is not nothing — it is information.',
+   'What is missing tells you what is real.'],
+
+  ['nirguna',       'निर्गुण',          'nirguṇa',         'beyond all qualities · the absolute that cannot be described',
+   'Can you describe what has no name or form?',
+   'Nirguna is the face of the absolute beyond all words.',
+   'Not cold — beyond hot and cold entirely.',
+   'The silence after every answer.'],
+
+  ['saguna',        'सगुण',             'saguṇa',          'with qualities · the personal and approachable face of the infinite',
+   'Why does the infinite take a human form?',
+   'Saguna is the infinite made reachable by love.',
+   'The form is not a limitation — it is an invitation.',
+   'The river needs a bank to flow toward.'],
+
+  ['shabdabrahman', 'शब्दब्रह्मन्',     'śabdabrahman',    'the ultimate reality as sacred sound · the word that is also the world',
+   'What if the universe began with a word?',
+   'Shabdabrahman: the cosmos as primordial sacred sound.',
+   'Not sound we hear — the vibration behind all things.',
+   'The word and the world are the same.'],
+
+  ['nadabrahman',   'नादब्रह्मन्',      'nādabrahman',     'the primal cosmic sound · the vibration from which all arises',
+   'Before light — was there sound?',
+   'Nada is the original vibration: pre-verbal, pre-thought.',
+   'Music is not an art. It is a remembering.',
+   'All sound is an echo of the first.'],
+
+  ['vyapti',        'व्याप्ति',         'vyāpti',          'invariable concomitance · the logical link that makes inference valid',
+   'Why does smoke mean fire?',
+   'Because wherever there is smoke, there is fire — always.',
+   'Vyapti is the universal connection behind every inference.',
+   'Without it, no reasoning can reach a truth.'],
+
+  ['tattvabodha',   'तत्त्वबोध',        'tattvabodha',     'awakening to what truly is · the first step of Vedantic inquiry',
+   'What is the first question philosophy must answer?',
+   'What am I? What is the world? What is truth?',
+   'Tattvabodha opens each question without rushing to answers.',
+   'Real inquiry begins with patience.'],
+
+  ['tarka',         'तर्क',             'tarka',           'logical reasoning · the instrument of clear and careful thought',
+   'Is reason enough to find the truth?',
+   'Tarka is the tool that tests every claim.',
+   'It clears away confusion — but cannot reach beyond it.',
+   'A sharp knife, not a destination.'],
+
+  ['drishyatva',    'दृश्यत्व',         'dṛśyatva',        'the quality of being witnessed · all objects share this nature',
+   'What do your thoughts and the sky have in common?',
+   'Both are seen. The seer is never the seen.',
+   'Everything that can be observed is an object.',
+   'You are the witness — never the witnessed.'],
+
+  ['ashtadhyayi',   'अष्टाध्यायी',      'aṣṭādhyāyī',     'Panini\'s eight-chapter grammar · the most compact system ever written',
+   'Could 3,959 short rules encode an entire language?',
+   'Panini did exactly that — twenty-five centuries ago.',
+   'Each rule is a compression of thousands of possibilities.',
+   'No human system is more precise.'],
+
+  ['vakrokti',      'वक्रोक्ति',        'vakrokti',        'the oblique expression · the indirect path that poetry takes to truth',
+   'Why does poetry say things sideways?',
+   'Vakrokti is the crooked path that arrives at truth faster.',
+   'What is stated directly can be argued. What is suggested — cannot.',
+   'The best lines leave work for the reader.'],
+
+  ['aucitya',       'औचित्य',           'aucitya',         'propriety · the sense of what fits, when, and why',
+   'Why does the same word succeed in one place and fail in another?',
+   'Aucitya is the judgment that knows what belongs where.',
+   'The right word at the right moment is the whole of style.',
+   'Fitness, not just beauty, is the standard.'],
+
+  ['natya',         'नाट्य',            'nāṭya',           'embodied drama · the living language of the stage',
+   'Is performance a lesser art than philosophy?',
+   'Bharata said drama is the fifth Veda — for everyone.',
+   'The body, voice, gesture, and emotion become one instrument.',
+   'Wisdom transmitted through the living form.'],
+
+  ['tala',          'ताल',              'tāla',            'rhythmic cycle · the heartbeat of Indian classical music',
+   'What holds music together across time?',
+   'Tala is the cycle — the return that makes time meaningful.',
+   'Without it, every note is adrift.',
+   'Rhythm is the memory of music.'],
+
+  ['gamaka',        'गमक',              'gamaka',          'musical ornament · the living breath between notes',
+   'What separates a note from music?',
+   'Gamaka is the movement between notes that gives them life.',
+   'Not the note itself — the journey to it.',
+   'The space between is where the rasa lives.'],
+
+  ['ajatavada',     'अजातवाद',          'ajātavāda',       'the doctrine of non-origination · nothing was ever truly born',
+   'What if nothing actually began?',
+   'Ajatavada: what appears to arise never truly did.',
+   'The absolute has no creation story — it simply is.',
+   'The deepest answer to the question of origin.'],
+
+  ['vivartavada',   'विवर्तवाद',        'vivartavāda',     'the doctrine of appearance · the world as manifestation, not creation',
+   'Did the world come from the absolute — or is it the absolute?',
+   'Vivartavada says the world is an appearance of the real.',
+   'Like a rope seen as a snake — not created, only misread.',
+   'Understanding changes the vision, not the world.'],
+
+  ['paramarthika',  'पारमार्थिक',       'pāramārthika',    'the absolutely real · the level where only Brahman exists',
+   'Is anything permanent?',
+   'At the highest level, only the unchanging is fully real.',
+   'Paramarthika is the view from the summit.',
+   'Everything else is real at its own level — not at this one.'],
+
+  ['vyavaharika',   'व्यावहारिक',       'vyāvahārika',     'the conventionally real · the level of everyday life and transaction',
+   'Is this world just an illusion to be ignored?',
+   'Vyavaharika is real — functionally, practically, undeniably.',
+   'The table is not ultimate truth. It is still a table.',
+   'Two truths. Both must be honored.'],
+
+  ['pratibhasika',  'प्रातिभासिक',      'prātibhāsika',    'the apparently real · like a dream: real while it lasts',
+   'Is a dream real while you are having it?',
+   'Pratibhasika is the apparent — real only within itself.',
+   'The snake in the rope vanishes when you look closely.',
+   'Error has its own kind of reality.'],
+
+  ['akhandakara',   'अखण्डाकार',        'akhaṇḍākāra',     'unbroken form of awareness · the seamless nature of pure consciousness',
+   'Can awareness be divided?',
+   'Akhandakara is the unbroken wholeness of pure knowing.',
+   'Not awareness of this, then of that — just awareness.',
+   'The sky is not divided by clouds.'],
+
+  ['ritambhara',    'ऋतम्भरा',          'ṛtambharā',       'the intelligence that holds cosmic truth · knowing beyond the personal mind',
+   'Is there a knowing that is larger than the human mind?',
+   'Ritambhara is the intelligence that carries cosmic order.',
+   'It arises in the deepest meditation — not reasoning.',
+   'The truth that the universe already knows.'],
+
+  ['samapatti',     'समापत्ति',         'samāpatti',       'full absorption into the object · merging of knower and known',
+   'What is total focus?',
+   'Samapatti is when the knower dissolves into what is known.',
+   'The observer and the observed become one.',
+   'The jewel takes the color of the cloth beneath it.'],
+
+  ['vritti',        'वृत्ति',           'vṛtti',           'mental ripple · the movement that temporarily takes the shape of objects',
+   'What is a thought, really?',
+   'A vritti is a wave arising and falling in the mind-lake.',
+   'The mind does not know objects — it takes their shape.',
+   'Calm the lake. See clearly.'],
+
+  ['nirodha',       'निरोध',            'nirodha',         'complete cessation of mental movement · the goal of classical yoga',
+   'What is the still point beyond all stillness?',
+   'Nirodha is the complete settling of the mind-lake.',
+   'Not suppression — natural dissolution of all ripples.',
+   'Yoga is defined as this — nothing more.'],
+
+  ['mimamsa',       'मीमांसा',          'mīmāṃsā',         'deep investigation · the hermeneutic tradition of text interpretation',
+   'How do you decode a text from three thousand years ago?',
+   'Mimamsa built precise rules for interpreting sacred language.',
+   'Every word, order, and emphasis carries meaning.',
+   'Understanding is a discipline, not a guess.'],
+
+  ['chandas-veda-b3','छन्दस्',           'chandas',         'the science of meter · the rhythmic structure of Vedic verse',
+   'Why are the Vedas sung and not spoken?',
+   'Chandas is the science of meter — the music inside the words.',
+   'Rhythm carries meaning that prose cannot hold.',
+   'The Vedas were composed to be remembered through sound.'],
+
+  ['nirukta-b3',    'निरुक्त',          'nirukta',         'etymology as sacred science · tracing words to their root meanings',
+   'Can a word carry history inside it?',
+   'Nirukta is the science that unpacks what words remember.',
+   'Every Sanskrit word is a compressed story.',
+   'The root is the soul of the word.'],
+
+  ['kalpa',         'कल्प',             'kalpa',           'cosmic cycle and ritual order · the structuring of time and sacred action',
+   'Is time a circle or a line?',
+   'Kalpa describes cosmic time as vast, recurring cycles.',
+   'And within each cycle — precise rules for every ritual act.',
+   'The universe is ordered, not arbitrary.'],
+
+  ['jyotisha',      'ज्योतिष',          'jyotiṣa',         'the science of luminaries · light, time, and their relation to life',
+   'What can the stars tell you about time?',
+   'Jyotisha is the study of light, planets, and time\'s patterns.',
+   'Not superstition — an ancient science of observation.',
+   'Time has texture. Learning to read it is an art.'],
+
+  ['sangita',       'संगीत',            'saṃgīta',         'the unified art — when voice, instrument, and rhythm become one',
+   'What is music when it is at its most complete?',
+   'Sangita is the meeting of song, instrument, and dance.',
+   'Three arts, one experience, indivisible.',
+   'The goal is not performance — it is union.'],
+
+  ['alankarashastra','अलङ्कारशास्त्र',  'alaṃkāraśāstra',  'the science of poetic ornament · what makes language unforgettable',
+   'What separates a sentence from a line of poetry?',
+   'Alankarashastra studies the figures that make language live.',
+   'Simile, metaphor, suggestion, repetition — each has a name.',
+   'Beauty in language is not accident. It is craft.'],
+
+  ['hetvadhasa',    'हेत्वाभास',        'hetvābhāsa',      'logical fallacy · the reason that only appears valid',
+   'How do smart people believe wrong things?',
+   'Hetvadhasa is the reason that looks valid but is not.',
+   'Sanskrit named every type of fallacy twenty centuries ago.',
+   'Knowing the error protects you from it.'],
+
+  ['kevala',        'केवल',             'kevala',          'alone · singular · the Self that stands without a second',
+   'What is left when everything transient is removed?',
+   'Kevala is the singular — without addition or comparison.',
+   'Jainism calls liberation kaivalya — the state of the alone.',
+   'Not lonely. Complete.'],
+
+  ['aham-brahmasmi','अहम् ब्रह्मास्मि', 'aham brahmāsmi',  'I am Brahman · the Mahavakya of the Brihadaranyaka Upanishad',
+   'What is the most radical claim any human can make?',
+   'The Upanishad says it plainly: I am the totality itself.',
+   'Not I am part of it — I am it.',
+   'The realization, not the statement, is liberation.'],
+
+  ['tat-tvam-asi',  'तत् त्वम् असि',   'tat tvam asi',    'Thou art That · the Mahavakya of the Chandogya Upanishad',
+   'What was the father trying to tell his son?',
+   'He said: the finest essence of the whole — that is you.',
+   'You are not separate from what you are searching for.',
+   'Thou art That.'],
+
+  ['prajnanam-brahma','प्रज्ञानम् ब्रह्म','prajñānam brahma','consciousness is Brahman · the Mahavakya of the Aitareya Upanishad',
+   'What is the simplest description of the absolute?',
+   'Prajnana — pure knowing — is what Brahman is.',
+   'Not a thing. Not a place. Pure awareness itself.',
+   'The knower is what you were looking for.'],
+
+  ['ayam-atma-brahma','अयम् आत्मा ब्रह्म','ayam ātmā brahma','this Self is Brahman · the Mahavakya of the Mandukya Upanishad',
+   'What is the Self you experience right now?',
+   'The Self within you — not separate from the universal.',
+   'This, here, now — is that.',
+   'The search was always already over.'],
+
+  ['mahavakya-b3',  'महावाक्य',         'mahāvākya',       'great utterance · the four sentences that open the Self to itself',
+   'What is the highest thing language can say?',
+   'Four sentences. One truth. Four Upanishads.',
+   'Each points to the same recognition from a different angle.',
+   'The word becomes a door.'],
+
+  ['shunyata',      'शून्यता',          'śūnyatā',         'openness · the groundless ground that makes all things possible',
+   'What if emptiness were the fullest thing?',
+   'Shunyata is not nothingness — it is openness without limit.',
+   'No fixed essence means infinite possibility.',
+   'Emptiness is the space in which everything arises.'],
+
+  ['pratyaksha',    'प्रत्यक्ष',        'pratyakṣa',       'direct perception · the first and most basic source of valid knowledge',
+   'What is the most reliable thing you know?',
+   'What you perceive directly — that is the first pramana.',
+   'Sanskrit philosophy does not dismiss the senses.',
+   'Begin with what is in front of you.'],
+
+  ['anumana',       'अनुमान',           'anumāna',         'inference · reasoning from what is perceived to what is not',
+   'How do you know what you cannot see?',
+   'From the seen, you infer the unseen — that is anumana.',
+   'Smoke tells you fire. Character tells you history.',
+   'The invisible is readable, if you are trained.'],
+
+  ['upamana',       'उपमान',            'upamāna',         'comparison · knowing the unknown through the already known',
+   'How do you teach something that has no name yet?',
+   'You compare it to something the listener already knows.',
+   'The gavaya is like a cow. Now you know the gavaya.',
+   'All learning begins with what is already familiar.'],
+
+  ['turiyatita',    'तुरीयातीत',        'turīyātīta',      'beyond the fourth · the state that transcends even pure awareness',
+   'Is there something beyond deep meditation?',
+   'Turiyatita is the state that cannot be a state.',
+   'It is not experienced — it is what everything arises in.',
+   'The ocean cannot witness itself as an ocean.'],
+].map(r);
+
+// ─────────────────────────────────────────────
+// BATCH 3 — GRAMMAR (60) — Advanced Sanskrit grammar, phonology, poetics
+// ─────────────────────────────────────────────
+const GRAMMAR_B3 = [
+  ['udatta',        'उदात्त',           'udātta',          'the high-pitched Vedic accent — the raised tone',
+   'Did Sanskrit once have a musical pitch system?',
+   'Udatta is the raised tone — high-pitched in Vedic recitation.',
+   'Three accents shaped every syllable in the ancient language.',
+   'The melody is older than the meaning.'],
+
+  ['anudatta',      'अनुदात्त',         'anudātta',        'the low-pitched Vedic accent — the tone that falls',
+   'What happens between the high notes in Vedic chant?',
+   'Anudatta is the unmarked syllable — low, the base of the melody.',
+   'The silence between peaks gives the high notes meaning.',
+   'Music needs contrast to exist.'],
+
+  ['svarita',       'स्वरित',           'svarita',         'the falling circumflex — the meeting of high and low tones',
+   'Can a syllable carry two pitches at once?',
+   'Svarita is the falling tone — high beginning, low resolution.',
+   'Three accents. Infinite combinations.',
+   'Vedic Sanskrit is a tonal language like ancient Greek.'],
+
+  ['nic-pratyaya',  'णिच् प्रत्यय',    'ṇic pratyaya',    'the causative suffix — making someone else do the action',
+   'Sanskrit has a suffix that means make someone do something.',
+   'Add nic — and the verb becomes causative.',
+   'He cooks becomes he makes someone cook.',
+   'One suffix. A whole new layer of meaning.'],
+
+  ['san-pratyaya',  'सन् प्रत्यय',     'san pratyaya',    'the desiderative suffix — wanting to perform the action',
+   'What if you could express desire through a suffix alone?',
+   'The san suffix adds want to to any verb root.',
+   'He wants to know. He wants to go. Compressed into one word.',
+   'Sanskrit encodes psychology in grammar.'],
+
+  ['yan-pratyaya',  'यङ् प्रत्यय',     'yaṅ pratyaya',    'the intensive suffix — doing the action repeatedly or intensely',
+   'How does Sanskrit show that something happens again and again?',
+   'The yan suffix creates the intensive — repeated or emphatic action.',
+   'He stumbles becomes he keeps stumbling.',
+   'Grammar that knows how life actually moves.'],
+
+  ['karmakarak',    'कर्मकारक',         'karmakāraka',     'the object relation — what the action is directed toward',
+   'What does a verb act upon?',
+   'The karma karaka marks the goal of the action.',
+   'The most desired object when two are possible.',
+   'Sanskrit grammar is built on relationships, not positions.'],
+
+  ['kartrkarak',    'कर्तृकारक',        'kartṛkāraka',     'the agent relation — who is most independent in the action',
+   'Who drives the action in a Sanskrit sentence?',
+   'The kartr karaka — the most independent agent in the event.',
+   'Not just the subject — the one with greatest autonomy.',
+   'Agency is precisely defined, not assumed.'],
+
+  ['sampradana',    'सम्प्रदान',        'sampradāna',      'the dative relation — the receiver of the gift or action',
+   'Who benefits from what is given?',
+   'Sampradana marks the receiver — the fourth case.',
+   'The purpose of giving, encoded in the ending itself.',
+   'Sanskrit cases capture intention, not just position.'],
+
+  ['apadana',       'अपादान',           'apādāna',         'the ablative relation — the fixed point from which something moves',
+   'What do departure and comparison have in common?',
+   'Both take the fifth case — the apadana.',
+   'He leaves the city. He is taller than the mountain.',
+   'Separation and comparison share the same grammatical home.'],
+
+  ['karana-karak',  'करणकारक',          'karaṇakāraka',    'the instrumental relation — the most effective means of action',
+   'What makes an action possible?',
+   'The karana karaka marks the most effective instrument.',
+   'He cuts with a knife — the knife is the karana.',
+   'The means has its own grammatical dignity.'],
+
+  ['adhikarana',    'अधिकरण',           'adhikaraṇa',      'the locative relation — the substrate, the place of occurrence',
+   'Where does the action reside?',
+   'Adhikarana is the container — the seventh case.',
+   'He sits in the city. The wisdom resides in the scriptures.',
+   'Location is relationship — not just geography.'],
+
+  ['sati-saptami',  'सति सप्तमी',       'sati saptamī',    'the locative absolute — a whole clause compressed into two words',
+   'Can a full clause fit into two words?',
+   'Sati saptami: when the sun rose, the birds sang.',
+   'Two words carry the full temporal meaning.',
+   'Classical Sanskrit is compressed poetry.'],
+
+  ['karmadharaya',  'कर्मधारय',         'karmadhāraya',    'the descriptive compound — adjective and noun merged as one',
+   'How do you merge a description with its object?',
+   'Karmadharaya is the descriptive compound — one idea, one word.',
+   'Blue lotus becomes one word. Great soul becomes one word.',
+   'Compression that preserves the full meaning.'],
+
+  ['dvigu',         'द्विगु',           'dvigu',           'the numeral compound — a collective concept built on a number',
+   'How does Sanskrit name a collection defined by a number?',
+   'Dvigu compounds begin with a numeral.',
+   'The three worlds. The five arrows. Each is one word.',
+   'Number and meaning fused into a single unit.'],
+
+  ['nan-tatpurusha','नञ्-तत्पुरुष',    'nañ-tatpuruṣa',   'the negative compound — denying a quality or identity',
+   'How does Sanskrit say what something is not?',
+   'Prefix nañ means not — fused directly to the word.',
+   'Nonviolence. Untruth. Without effort. All in one word.',
+   'The negative is built in, not added after.'],
+
+  ['paribhasha',    'परिभाषा',          'paribhāṣā',       'meta-rule — the rule that governs how other rules are applied',
+   'Who rules the rules?',
+   'Paribhasha is the meta-rule that governs all other rules.',
+   'Without it, the grammar system would contradict itself.',
+   'Systems need rules about rules to remain coherent.'],
+
+  ['utsarga-apavada','उत्सर्ग-अपवाद',  'utsarga-apavāda', 'general rule and its exception — the architecture of Panini\'s grammar',
+   'How does one grammar handle infinite exceptions?',
+   'State the general. Then the exception overrides it precisely.',
+   'Utsarga is the base. Apavada carves it perfectly.',
+   'All good systems work this way.'],
+
+  ['anuvritta',     'अनुवृत्ति',        'anuvṛtti',        'the carry-over — a term from an earlier sutra that applies here',
+   'How does Panini avoid repeating himself?',
+   'Anuvritta carries the meaning silently into the next rule.',
+   'You must remember what was said before.',
+   'The grammar is a conversation, not a list.'],
+
+  ['adhikara-rule', 'अधिकार',           'adhikāra',        'the governing rule — the domain-setter that controls a whole section',
+   'How do you organize 3,959 rules without chapters?',
+   'Adhikara rules set the domain for everything below them.',
+   'One line controls hundreds of downstream rules.',
+   'Architecture before contents.'],
+
+  ['mahabhashya',   'महाभाष्य',         'mahābhāṣya',      'Patanjali\'s Great Commentary — the conversation with Panini across centuries',
+   'What happens when a genius writes a commentary on a genius?',
+   'Patanjali\'s Mahabhashya is grammar as philosophy.',
+   'It questions, extends, and defends Panini\'s every choice.',
+   'The dialogue across two centuries still resonates.'],
+
+  ['paspasha',      'पस्पशा',           'paspāśa',         'the opening section of the Mahabhashya — why grammar matters at all',
+   'Why should anyone study grammar?',
+   'Patanjali begins his great work by answering exactly this.',
+   'To preserve the Vedas. To purify language. To know the self.',
+   'The question before the answer is the whole of philosophy.'],
+
+  ['guna-vowel',    'गुण (स्वर)',        'guṇa (svara)',    'strengthening of vowels — a, e, o arising from short forms',
+   'How does Sanskrit change vowels to change meaning?',
+   'Guna is the first strengthening: a, e, o replace short vowels.',
+   'The root runs becomes a different form through guna.',
+   'Vowel strength is grammatical information.'],
+
+  ['vriddhi-vowel', 'वृद्धि (स्वर)',     'vṛddhi (svara)',  'full strengthening of vowels — a, ai, au at the highest level',
+   'How does Sanskrit show the highest degree of vowel strength?',
+   'Vriddhi is the full strengthening — a, ai, au.',
+   'Three levels: short, guna, vriddhi — each carries meaning.',
+   'The same root says three different things through vowel grade.'],
+
+  ['samprasarana',  'सम्प्रसारण',       'samprasāraṇa',    'vowel for semivowel — when y, v, r, l become i, u, r, l',
+   'What happens when a semivowel weakens?',
+   'Samprasarana replaces the semivowel with its vowel equivalent.',
+   'This creates the alternations that seem irregular but are not.',
+   'Sanskrit irregularity is hidden regularity.'],
+
+  ['avagraha',      'ऽ (अवग्रह)',        'avagraha',        'the elision sign — marking where a vowel was dropped in sandhi',
+   'What is the apostrophe of Sanskrit?',
+   'Avagraha marks the place where a vowel was absorbed.',
+   'Silence left visible — the trace of what was removed.',
+   'Every symbol in Sanskrit has a reason.'],
+
+  ['mahaprana',     'महाप्राण',         'mahāprāṇa',       'the aspirated consonants — those that require a full breath of air',
+   'What makes the aspirated consonants special?',
+   'Mahaprana means great breath — a full puff of air per consonant.',
+   'Kha is not ka with an h. It is a different sound entirely.',
+   'Sanskrit phonology is phonetics made precise.'],
+
+  ['antahstha',     'अन्तःस्थ',         'antaḥstha',       'the semivowels — sounds that stand between vowels and consonants',
+   'Some sounds are between vowels and consonants.',
+   'Y, r, l, v — the antahstha — the in-between sounds.',
+   'They share properties of both and belong to neither.',
+   'Sanskrit names every region of sound.'],
+
+  ['ushman',        'ऊष्मन्',           'ūṣman',           'the sibilants and h — sounds made with breath friction and heat',
+   'Why are sha, sha, sa, ha grouped together?',
+   'Ushman means heat — these sounds are formed from breath friction.',
+   'The warmth of air is their shared quality.',
+   'Sanskrit classifies sounds by what the body does to make them.'],
+
+  ['sparsha',       'स्पर्श',           'sparśa',          'the stop consonants — sounds made by touching and releasing',
+   'What is the most basic way to make a consonant?',
+   'Touch the mouth somewhere — then release.',
+   'Sparsha means contact — the touch of tongue, lips, palate.',
+   'All stop consonants are named by the same gesture.'],
+
+  ['sandhi-swar',   'संधि (स्वर)',       'sandhi (svara)',  'vowel sandhi — how vowels merge at the boundary of words',
+   'What happens when two vowels meet in Sanskrit?',
+   'They merge, strengthen, or one disappears.',
+   'The meeting of words creates music at the seam.',
+   'Sandhi is Sanskrit\'s way of making speech flow.'],
+
+  ['chandas-six',   'षट् छन्दस्',       'ṣaṭ chandas',     'the six Vedic meters — the rhythmic containers of sacred verse',
+   'Why do the Vedas use so many different rhythmic patterns?',
+   'Each meter carries a different quality of consciousness.',
+   'Gayatri for the morning. Trishtubh for heroism.',
+   'Rhythm is not decoration. It is the message.'],
+
+  ['gayatri-chands', 'गायत्री छन्दस्',   'gāyatrī chandas', 'the gayatri meter — 24 syllables in three lines of eight',
+   'Why is Gayatri the most sacred meter?',
+   'Twenty-four syllables. Three lines. Each line complete.',
+   'The meter itself is considered a goddess.',
+   'Structure and sanctity are the same thing here.'],
+
+  ['anustubh-deeper','अनुष्टुभ् छन्दस्', 'anuṣṭubh chandas','the shloka meter — 32 syllables that carry the whole of the Mahabharata',
+   'The Mahabharata has 100,000 verses. All in one meter.',
+   'Anustubh: 32 syllables, two pairs of lines.',
+   'Simple enough to memorize. Complex enough for every emotion.',
+   'The meter of stories is the meter of humanity.'],
+
+  ['vakya-meaning', 'वाक्यार्थ',         'vākyārtha',       'sentence meaning — how words combine to express a unified idea',
+   'Do words have meaning, or does the sentence?',
+   'Sanskrit philosophers debated this for centuries.',
+   'The word has potential. The sentence activates it.',
+   'Meaning is relational, not individual.'],
+
+  ['sphotavada',    'स्फोटवाद',         'sphoṭavāda',      'Bhartrhari\'s theory — the indivisible unit of meaning behind all sounds',
+   'What carries meaning — the sound or something behind the sound?',
+   'Bhartrhari said the sphota — eternal, indivisible.',
+   'The sequence of sounds reveals it but does not create it.',
+   'Meaning is not in the letters. It is behind them.'],
+
+  ['abhihitanvaya', 'अभिहितान्वय',       'abhihitānvaya',   'Mimamsa\'s view — words express first, then connect in the mind',
+   'Which comes first — the words or the sentence?',
+   'Mimamsa: each word completes its meaning, then they link.',
+   'Expression precedes relation in this view.',
+   'The sequence of understanding matters philosophically.'],
+
+  ['vedic-injunctive','वैदिक निर्देश',   'vaidika nirdeśa', 'the injunctive mood — the unmarked form in Vedic, stripped of time',
+   'The oldest Sanskrit verbs carried no tense marker.',
+   'The injunctive is pure action — timeless, unmarked.',
+   'Older than past, present, or future.',
+   'Before time was added, the verb was just the act.'],
+
+  ['vedic-precative','आशीर्लिङ्',       'āśīrliṅ',         'the benedictive mood — the verb form of Sanskrit blessing',
+   'Sanskrit has a whole verb form just for blessings.',
+   'The ashirlin is the optative of wishing well.',
+   'May you live long. May truth prevail.',
+   'Grammar that knows the value of a good wish.'],
+
+  ['pada-patha-deep','पदपाठ',           'padapāṭha',       'the word-by-word recitation — each word separated for precision',
+   'How do you preserve a text without punctuation?',
+   'Pada-patha separates every word — no sandhi, full clarity.',
+   'One tradition for fluency. One for exactness.',
+   'Two readings of the same text — two different truths.'],
+
+  ['ghana-patha-deep','घनपाठ',          'ghanapāṭha',      'the complex recitation pattern — words woven forward and backward',
+   'What is the most complex form of Vedic recitation?',
+   'Ghana-patha weaves each pair of words forward and back.',
+   'One-two, two-one, one-two-three, three-two-one.',
+   'The text becomes a living, self-verifying structure.'],
+
+  ['lingatisayana', 'लिङ्गातिशयन',       'liṅgātiśayana',   'grammatical gender beyond biology — why words have gender in Sanskrit',
+   'Why is a river feminine and a mountain masculine in Sanskrit?',
+   'Sanskrit gender is grammatical — encoded for agreement.',
+   'Not biological — a system of categories and agreement.',
+   'The word knows its family before you speak.'],
+
+  ['relative-b3',   'सम्बन्धवाचक',      'sambandha vācaka', 'the relative clause — how Sanskrit embeds one sentence inside another',
+   'How does Sanskrit nest one idea inside another?',
+   'The relative pronoun yad links the clause to its antecedent.',
+   'He who speaks truth — both clauses are one sentence.',
+   'Embedding meaning is Sanskrit\'s great structural art.'],
+
+  ['karmadhara-deeper','कर्मधारय (विस्तार)','karmadhāraya (vistāra)','the descriptive compound in depth — how adjectives fuse with nouns',
+   'When does an adjective stop being an adjective?',
+   'When it fuses with the noun and becomes a new word.',
+   'Blue-lotus is not blue plus lotus — it is one concept.',
+   'The compound is a new perception.'],
+
+  ['taddhita-suffix','तद्धित प्रत्यय',  'taddhita pratyaya','secondary derivational suffixes — building new words from nouns',
+   'How does Sanskrit build a word for the son of a sage?',
+   'The taddhita suffix attaches to the noun and creates lineage.',
+   'The son of Vasishtha is Vasishthah — by suffix alone.',
+   'Sanskrit names relationships through morphology.'],
+
+  ['krit-deeper',   'कृत् (विस्तार)',   'kṛt (vistāra)',   'primary derivational suffixes — turning verb roots into nouns and adjectives',
+   'How does a verb root become a noun in Sanskrit?',
+   'The krit suffix attaches directly to the root.',
+   'The root run becomes the runner by one suffix.',
+   'Every Sanskrit noun was once a verb.'],
+
+  ['vedic-differs', 'वैदिक-लौकिक अन्तर','vaidika-laukika antara','Vedic versus classical Sanskrit — the living evolution of a language',
+   'Is the Sanskrit of the Vedas the same as Panini\'s Sanskrit?',
+   'Vedic is older — richer in forms, freer in syntax.',
+   'Panini codified what was already changing.',
+   'Languages change. The script holds the history.'],
+
+  ['pratigrhita',   'प्रतिगृहीत',       'pratigṛhīta',     'the passive participle — the state that has been received or done',
+   'How does Sanskrit show something is already complete?',
+   'The past passive participle carries the finished action.',
+   'The gift that was given. The word that was spoken.',
+   'The form that shows the past without a full verb.'],
+
+  ['tatpurusha-six','तत्पुरुष (षड्भेद)','tatpuruṣa (ṣaḍbheda)','the six types of tatpurusha compound — by case relation',
+   'The most common Sanskrit compound has six varieties.',
+   'Each type is defined by which case the first member takes.',
+   'Genitive, accusative, dative — each creates a different compound.',
+   'The case is hidden but structuring the meaning.'],
+
+  ['avyayibhava',   'अव्ययीभाव',        'avyayībhāva',     'the indeclinable compound — neither member declines when fused',
+   'Some Sanskrit compounds refuse to decline at all.',
+   'Avyayibhava is the indeclinable — fixed in one form.',
+   'Behind the house. Without effort. Toward the river.',
+   'The compound becomes an adverb by fusion.'],
+
+  ['number-system', 'त्रिवचन',          'trivacana',       'singular · dual · plural — Sanskrit\'s three-part number system',
+   'What if language distinguished one, two, and many separately?',
+   'Sanskrit has three numbers — singular, dual, and plural.',
+   'The dual is precise: exactly two, nothing more.',
+   'Languages that count grammatically think differently.'],
+
+  ['gender-agree-b3','लिङ्ग-वचन-अन्वय', 'liṅga-vacana-anvaya','full agreement — gender, number, and case linking every related word',
+   'How does Sanskrit keep track of which word belongs to which?',
+   'Every adjective must match its noun in gender, number, and case.',
+   'Three agreements. Every time. No exceptions.',
+   'Agreement is the grammar\'s way of showing connection.'],
+
+  ['augment-past',  'आगम (अट्)',        'āgama (aṭ)',      'the augment — the syllable added before past tense verb forms',
+   'Sanskrit marks past tense with an extra syllable.',
+   'The augment a is prefixed to imperfect and aorist verbs.',
+   'He goes is gacchati. He went is agacchat.',
+   'The past is grammatically marked as a step back.'],
+
+  ['lakara-system', 'लकार-व्यवस्था',    'lakāra-vyavasthā', 'ten lakara — Panini\'s ten moods and tenses encoded in a single letter',
+   'How did Panini name ten verb forms with one letter each?',
+   'Each lakara is a symbolic label — L plus a marker.',
+   'Lat is present. Lit is perfect. Lut is future.',
+   'The elegance of a code that holds an entire verb system.'],
+
+  ['sutra-style-b3','सूत्र-शैली',       'sūtra-śailī',     'sutra style — the most compressed form of Sanskrit prose ever developed',
+   'How do you compress a grammar into the smallest possible text?',
+   'Each sutra is a minimum of syllables with maximum meaning.',
+   'Panini\'s shortest sutra is one letter: a.',
+   'Precision taken to its logical extreme.'],
+
+  ['nirukta-method','निरुक्त-पद्धति',   'nirukta-paddhati','Yaska\'s etymological method — how every word contains its own history',
+   'Is the origin of a word a matter of history or philosophy?',
+   'Yaska said both — etymology unlocks meaning and usage.',
+   'No Sanskrit word is arbitrary. The root explains the concept.',
+   'Words carry their definitions inside them.'],
+
+  ['ashtanga-yoga-g','अष्टाङ्ग योग',    'aṣṭāṅga yoga',    'the eight limbs of Patanjali\'s Yoga Sutras — grammar of the inner life',
+   'Yoga is not eight postures. It is eight grammar rules.',
+   'Restraints. Observances. Posture. Breath. Withdrawal. Focus. Meditation. Absorption.',
+   'Each limb is a different relationship between self and experience.',
+   'The inner life also has a grammar.'],
+
+  ['vibhakti-use',  'विभक्ति-प्रयोग',  'vibhakti-prayoga','using the seven cases — how each case encodes a different relationship',
+   'Sanskrit cases are not just positions. They are relationships.',
+   'Each of the seven cases names a different way things relate.',
+   'By, for, from, of, in — encoded into the word\'s ending.',
+   'The relationship is built into the form.'],
+
+  ['samasa-tests',  'समास-परीक्षा',     'samāsa-parīkṣā',  'how to identify a Sanskrit compound — the tests that classify it',
+   'How do you know which compound you are reading?',
+   'Expand it. What case does the first member take?',
+   'The case of expansion reveals the compound type.',
+   'Structure is always there — if you know what to ask.'],
+
+  ['karaka-system', 'कारक-व्यवस्था',    'kāraka-vyavasthā', 'the six karakas — how Sanskrit grammar maps meaning to form',
+   'Sanskrit grammar does not just track position.',
+   'It maps every participant in an action to a semantic role.',
+   'Agent. Object. Instrument. Recipient. Source. Location.',
+   'Six roles. Six endings. The whole event encoded in the word.'],
+].map(r);
+
+// ─────────────────────────────────────────────
+// BATCH 3 — MYTHS (60) — Less-told stories, deeper angles on known stories
+// ─────────────────────────────────────────────
+const MYTHS_B3 = [
+  ['ahalya-stone',  'अहल्या',           'ahalyā',          'the stone that was always awake inside',
+   'Was Ahalya a stone — or a woman waiting?',
+   'She was not absent in the stone. She was completely still.',
+   'The curse was not punishment — it was a waiting.',
+   'Some purifications require that the world change first.'],
+
+  ['chyavana-sukanya','च्यवन-सुकन्या',  'cyavana-sukanyā', 'the old sage, the young woman, and the test of the Ashvins',
+   'An old man sat in an anthill for so long he became the anthill.',
+   'Sukanya married him — out of dharma, not pity.',
+   'The Ashvins offered to make him young. She chose truth instead.',
+   'The love that endures is never the easiest kind.'],
+
+  ['devayani-sharm','देवयानी-शर्मिष्ठा','devayānī-śarmiṣṭhā','two women, one well, and the pride that starts a dynasty',
+   'A quarrel between two women shaped the lineage of a kingdom.',
+   'Sharmishtha pushed Devayani into a well out of pride.',
+   'Devayani married the king. Sharmishtha became her servant.',
+   'What we do in anger echoes through generations.'],
+
+  ['yayati-youth',  'ययाति',            'yayāti',          'the king who borrowed youth — and what he learned from it',
+   'What if you could borrow someone else\'s youth?',
+   'Yayati lived a thousand years of pleasure — and was not satisfied.',
+   'At the end, only one son gave him what he needed to understand.',
+   'Desire does not diminish with feeding. It grows.'],
+
+  ['parikshit-snake','परीक्षित्',       'parīkṣit',        'the king who had seven days and used them perfectly',
+   'If you knew you would die in seven days, what would you do?',
+   'Parikshit sat at the feet of the sage Shuka.',
+   'He used his seven days to hear the whole of the Bhagavata.',
+   'The best preparation for death is understanding life.'],
+
+  ['janamejaya-stop','जनमेजय',          'janamejaya',      'the snake sacrifice — and the student who stopped it',
+   'Janamejaya wanted to destroy all snakes to avenge his father.',
+   'He nearly succeeded. The sacrifice consumed thousands.',
+   'A young student named Astika stopped it with the right words.',
+   'Grief that becomes destruction must be stopped by wisdom.'],
+
+  ['uttanka-naga',  'उत्तङ्क',          'uttaṅka',         'the student who descended to the naga world for a pair of earrings',
+   'What would you do to repay a teacher\'s debt?',
+   'Uttanka descended to the world of serpents to retrieve the earrings.',
+   'He was helped by Indra, tested by time, and finally succeeded.',
+   'The student who takes the teacher\'s work seriously is rare.'],
+
+  ['pingala',       'पिंगला',           'piṃgalā',         'the courtesan who achieved liberation in a single night',
+   'A courtesan waited at her door for a wealthy client.',
+   'No one came. She sat alone with her desire and looked at it.',
+   'In that night, her wanting became its own teacher.',
+   'Liberation can arrive through any door, at any hour.'],
+
+  ['svetaketu-edu', 'श्वेतकेतु',        'śvetaketu',       'the proud student who returned and was asked what he knew',
+   'He studied twelve years and came home proud.',
+   'His father asked: did you learn what, when known, everything is known?',
+   'Shvetaketu had not. So began the greatest conversation in the Upanishads.',
+   'Real education begins the day you face what you do not know.'],
+
+  ['shankara-mandana','शङ्कर-मण्डन',   'śaṅkara-maṇḍana', 'the debate that changed the direction of Indian philosophy',
+   'How do you challenge someone who already knows everything?',
+   'Mandana Mishra\'s wife judged the debate between them.',
+   'Shankara defeated Mandana. Then he faced a question he had not lived.',
+   'Theory ends where life begins.'],
+
+  ['sati-sacred',   'सती',              'satī',             'how grief created sacred geography across all of India',
+   'Sati died in her father\'s ritual — and Shiva would not let go.',
+   'He carried her body across the world in his grief.',
+   'Vishnu dispersed her limbs — and each became a sacred site.',
+   'Even divine grief can become a geography of devotion.'],
+
+  ['daksha-yajna',  'दक्ष का यज्ञ',    'dakṣa kā yajña',  'what happens when pride organizes a ceremony and excludes truth',
+   'Daksha held a great sacrifice and invited everyone — except Shiva.',
+   'His daughter went anyway. She could not survive the insult to her husband.',
+   'The ceremony became the site of its own destruction.',
+   'Pride invited to serve the sacred is already corruption.'],
+
+  ['taraka-boon',   'तारक',             'tāraka',          'the demon who asked for the impossible — and what it cost',
+   'Taraka asked for a boon that seemed to guarantee immortality.',
+   'He could only be killed by the son of Shiva.',
+   'But Shiva had retreated into meditation after Sati\'s death.',
+   'The cleverest protection has the same flaw: it assumes the impossible will stay impossible.'],
+
+  ['skanda-kumarab3','स्कन्द',           'skanda',          'the god of war born from fire, river, earth, and six mothers',
+   'Kartikeya was born because the universe needed saving.',
+   'No single womb could hold him — six mothers nursed him.',
+   'He was born in fire, raised in the river, tested before he could walk.',
+   'The one the world truly needs arrives through extraordinary means.'],
+
+  ['ganesha-circled','गणेश की परिक्रमा', 'gaṇeśa kī parikramā','the two brothers and the two answers to the same question',
+   'Who is quicker — the one who travels or the one who understands?',
+   'Kartikeya circled the three worlds. Ganesha circled his parents.',
+   'Both answered the same question differently.',
+   'Speed and wisdom do not always belong to the same journey.'],
+
+  ['manu-fish',     'मनु-मत्स्य',       'manu-matsya',     'the fish that grew and the man who listened',
+   'A small fish asked Manu to protect it from larger fish.',
+   'Manu moved it from bowl to river to ocean — it kept growing.',
+   'At the ocean it said: I am Vishnu. The flood is coming.',
+   'The one who cares for small things is prepared for large ones.'],
+
+  ['prithu-earth',  'पृथु-पृथ्वी',      'pṛthu-pṛthvī',   'the first king — and the pact between ruler and earth',
+   'Why is the earth called Prithvi?',
+   'Because Prithu, the first king, made a compact with her.',
+   'He drew out her abundance — and promised to protect her in return.',
+   'The earth gave her name to the one who governed her with care.'],
+
+  ['kapila-devahuti','कपिल-देवहूति',    'kapila-devahūti', 'the teacher who was also the son — and what he gave his mother',
+   'What do you give a mother who already has everything except freedom?',
+   'Kapila taught his mother Devahuti the Samkhya philosophy.',
+   'He taught her the difference between nature and the witnessing Self.',
+   'She was liberated by her own son\'s teaching.'],
+
+  ['muchukunda-b3', 'मुचुकुन्द',         'mucukunda',       'the warrior who slept through epochs — and woke for one moment',
+   'He had protected the gods so long they rewarded him with deep sleep.',
+   'He slept through epochs — civilizations rose and fell.',
+   'When Krishna woke him, he had one glimpse of the divine — and was liberated.',
+   'Sometimes a single moment contains an entire life\'s purpose.'],
+
+  ['saubhari-water','सौभरि',            'saubhari',        'the rishi who lost himself in abundance — and found something else',
+   'He sat underwater in meditation for years.',
+   'He watched the fish. He envied them. He married fifty women.',
+   'He multiplied himself fifty times and still felt empty.',
+   'The one who achieves everything learns what nothing was for.'],
+
+  ['renuka-command','रेणुका',            'reṇukā',          'the impossible command — and the mother who was remembered differently',
+   'A father told his son to execute his mother. The son obeyed.',
+   'Then he asked for one boon: bring her back.',
+   'The father did. The story does not end there.',
+   'Some stories ask you to hold two impossibilities at once.'],
+
+  ['amba-reborn',   'अम्बा',             'ambā',            'the princess who waited lifetimes to right a wrong',
+   'She was wronged by Bhishma and refused by everyone.',
+   'She entered a fire and was reborn as Shikhandi.',
+   'She waited for the moment when dharma would allow her return.',
+   'Patience across lifetimes — the most committed kind of justice.'],
+
+  ['satyavati-secret','सत्यवती',         'satyavatī',       'the ferryman\'s daughter who arranged births and kept secrets',
+   'Satyavati was no passive figure in the Mahabharata.',
+   'She negotiated every important birth. She kept the lineage alive.',
+   'When the war was coming, she urged Bhishma to prevent it.',
+   'The woman who arranged everything saw what was coming first.'],
+
+  ['khandava-fire', 'खाण्डव-दाह',        'khāṇḍava-dāha',  'the forest that burned — and what was asked of Arjuna',
+   'Agni was hungry. He asked Krishna and Arjuna to let him burn.',
+   'The forest Khandava was full of living things — including Takshaka.',
+   'They protected the fire from Indra\'s rain — and fed it.',
+   'Even dharma sometimes requires you to hold the boundary while the fire rages.'],
+
+  ['iravan-gift',   'इरावन्',            'irāvan',          'the son who gave everything willingly — and what he asked in return',
+   'Iravan was the son of Arjuna and a naga princess.',
+   'He offered his life as sacrifice for the Pandavas\' victory.',
+   'He asked only for one thing in return: not to die alone.',
+   'Even in sacrifice — the wish for companionship is human.'],
+
+  ['abhimanyu-alone','अभिमन्यु',         'abhimanyū',       'the warrior who entered the formation knowing he could not exit',
+   'He knew how to enter the chakravyuha. Not how to exit.',
+   'He was sixteen. He entered anyway.',
+   'Seven great warriors killed him together — no other way was possible.',
+   'The ones who inspire most are those who go in knowing.'],
+
+  ['gandhari-curse','गांधारी का शाप',    'gāndhārī kā śāpa', 'the mother\'s grief as the final verdict on the war',
+   'Gandhari had been blindfolded for her entire married life.',
+   'After the war, she removed the cloth and looked at Krishna.',
+   'The fire in her eyes destroyed his family line.',
+   'Even the divine must answer to a mother\'s grief.'],
+
+  ['dhritarashtra-see','धृतराष्ट्र का दर्शन','dhṛtarāṣṭra kā darśana','the moment the blind king truly saw',
+   'He was blind all his life — but not in the way people think.',
+   'He saw clearly when he held the bodies of his sons.',
+   'What we refuse to see demands a greater sight in the end.',
+   'Some visions are only possible after everything is gone.'],
+
+  ['vidura-walks',  'विदुर की प्रस्थान','vidura kī prasthāna','the minister who understood everything — and left in silence',
+   'Vidura was the wisest man at Hastinapura.',
+   'He warned them. They did not listen.',
+   'After the war, he walked into the forest and did not return.',
+   'The witness who understands too much sometimes can only leave.'],
+
+  ['markandeya-leaf','मार्कण्डेय',       'mārkaṇḍeya',      'the sage who survived the dissolution floating on a leaf',
+   'At the end of time, the ocean swallowed everything.',
+   'Markandeya floated alone — no land, no sound, only water.',
+   'He found the infant Vishnu floating on a banyan leaf.',
+   'Even in total dissolution — something continues.'],
+
+  ['nachiketa-third','नचिकेता का तीसरा वर','naciketa kā tīsrā vara','the third boon — the question Yama tried hardest not to answer',
+   'Yama offered Nachiketa kingdoms, pleasure, and long life.',
+   'The boy refused each one. He wanted only one thing.',
+   'Tell me what happens after death. That is the third boon.',
+   'The teacher who runs from a question reveals its importance.'],
+
+  ['maitreyi-ask',  'मैत्रेयी का प्रश्न','maitreyī kā praśna','the question that changed the direction of a conversation',
+   'Yajnavalkya offered to divide his wealth before leaving.',
+   'Maitreyi asked: will this wealth make me immortal?',
+   'He said no. She said: then what do I want with it?',
+   'The right question reorganizes everything that follows.'],
+
+  ['gargi-edge',    'गार्गी का प्रश्न',  'gārgī kā praśna', 'the question that pushed Yajnavalkya to the edge of language',
+   'Gargi asked: what is the sky woven on?',
+   'He answered. She asked again. And again.',
+   'Finally he said: Gargi, ask no further — your head will fall.',
+   'The question that the teacher cannot answer is the most important.'],
+
+  ['uddalaka-shveta','उद्दालक-श्वेतकेतु','uddālaka-śvetaketu','Tat Tvam Asi — the conversation at the forest\'s edge',
+   'Nine times the father said: that subtle essence — you are that.',
+   'Each time he used a different example: salt, water, the tree.',
+   'The truth does not change. The angles of approach do.',
+   'A good teacher repeats truth until it is no longer a statement — it is an experience.'],
+
+  ['satyakama-truth','सत्यकाम जाबाल',   'satyakāma jābāla', 'the student who admitted he did not know his father — and was accepted',
+   'The teacher asked Satyakama: what is your lineage?',
+   'He said: I do not know. My mother did not tell me.',
+   'The teacher said: only a brahmin would answer so honestly. Come.',
+   'Truth spoken at cost is the highest credential.'],
+
+  ['ganesha-moon',  'गणेश और चंद्रमा',  'gaṇeśa aura candramā','the night Ganesha fell — and the moon was silenced',
+   'He ate too much. He fell. The moon laughed.',
+   'Ganesha cursed the moon to disappear — and the world went dark.',
+   'The gods negotiated. The moon returned, but diminished.',
+   'Even beauty without compassion has consequences.'],
+
+  ['subhadra-chooses','सुभद्रा',          'subhadrā',        'the sister who chose her own abduction',
+   'Arjuna came to Dwaraka as a pilgrim. He wanted Subhadra.',
+   'Krishna suggested Arjuna simply take her — not wait for the assembly.',
+   'Subhadra drove the chariot herself when she left.',
+   'She was not taken. She chose the direction the horses ran.'],
+
+  ['sudama-rice',   'सुदामा का चावल',   'sudāmā kā cāval',  'the two friends — and the handful of rice that changed a life',
+   'Sudama arrived at Krishna\'s palace with a small bundle of puffed rice.',
+   'He was ashamed of the gift. He hid it.',
+   'Krishna found it and ate it like a treasure.',
+   'What you give in love is never small to the one who receives it.'],
+
+  ['radha-viraha',  'राधा का विरह',      'rādhā kā viraha',  'the separation that became Sanskrit devotional poetry',
+   'Radha and Krishna parted. He went to do his dharma in the world.',
+   'Her separation — viraha — became the subject of a thousand poems.',
+   'The longing of Radha is the soul\'s longing for the divine.',
+   'The greatest devotional poetry is born from the space between.'],
+
+  ['meera-poison',  'मीरा का विष',       'mīrā kā viṣa',    'the cup that did not kill — the story of a saint who could not be stopped',
+   'Meera\'s family sent her poison. She drank it singing.',
+   'The poison did not work. She kept composing.',
+   'She walked out of the palace toward the temple and did not return.',
+   'The life that belongs to the divine cannot be taken by the ordinary.'],
+
+  ['andal-garland', 'आण्डाल',           'āṇḍāl',           'the girl who wore the temple garland herself before offering it',
+   'She wore the garland meant for Vishnu — to see if it suited him.',
+   'Her father discovered this and feared he had polluted the offering.',
+   'Vishnu accepted only her garland — the one she had worn.',
+   'What comes from the heart is never impure.'],
+
+  ['tukaram-river', 'तुकाराम का पाण्डुलिपि','tukārāma kā pāṇḍulipi','the manuscripts thrown in the river — that floated back',
+   'Brahmin scholars told Tukaram his abhangas were illegitimate.',
+   'They threw his manuscripts into the river.',
+   'Thirteen days later, the manuscripts floated back, dry.',
+   'What is true does not drown.'],
+
+  ['kabir-loom',    'कबीर का करघा',      'kabīra kā karghā', 'the weaver who wove the cosmos — and refused to choose one god',
+   'Kabir was claimed by both Hindus and Muslims after his death.',
+   'He said: Ram and Rahim are the same thread.',
+   'He wove cloth and words with the same hands.',
+   'The loom teaches what every argument about god misses.'],
+
+  ['surdas-sees',   'सूरदास',            'sūradāsa',        'the blind poet who saw only Krishna — and what that vision became',
+   'Sur Das could not see the world.',
+   'He said: I am glad. I see only Krishna.',
+   'His poems on the childhood of Krishna have no equivalent in devotional literature.',
+   'Vision is not in the eyes.'],
+
+  ['ashoka-turn',   'अशोक का मोड़',      'aśoka kā moṛa',   'the king who saw what he had done — and turned',
+   'Ashoka won the battle of Kalinga. He stood among the dead.',
+   'He looked. He counted. He could not look away.',
+   'He set down the sword and picked up the dharma.',
+   'Transformation always begins with seeing clearly.'],
+
+  ['nagarjuna-middle','नागार्जुन',       'nāgārjuna',       'the philosopher who took the middle path further than anyone',
+   'Nagarjuna said: even emptiness is empty.',
+   'He took the concept that was meant to free the mind — and freed it from itself.',
+   'Two truths. Neither is the last word.',
+   'The middle way does not stop in the middle. It never stops.'],
+
+  ['aryabhata-zero', 'आर्यभट',          'āryabhaṭa',       'the mathematician who gave the world a placeholder for nothing',
+   'Zero is not obvious. For centuries, no one wrote it down.',
+   'Aryabhata gave the decimal place system its foundation.',
+   'A symbol for nothing that made everything else possible.',
+   'The absence that holds the number system together.'],
+
+  ['brahmagupta-neg','ब्रह्मगुप्त',      'brahmagupta',     'the mathematician who worked with negative numbers before Europe did',
+   'What happens when you owe more than you have?',
+   'Brahmagupta wrote rules for numbers below zero.',
+   'Debt is a negative number. Property is positive.',
+   'He named what already existed in the world of transaction.'],
+
+  ['bharata-natyash','भरत मुनि',         'bharata muni',    'the sage who wrote the grammar of feeling — the Natyashastra',
+   'Is there a grammar for emotion?',
+   'Bharata\'s Natyashastra named every gesture, state, and transition.',
+   'Each emotion has a color, a posture, a sound, a deity.',
+   'The actor does not feel. The actor gives feeling its precise form.'],
+
+  ['panini-code',   'पाणिनि',            'pāṇini',          'the grammarian who compressed a language into code — twenty-five centuries ago',
+   'What is the most precise system of knowledge ever created?',
+   'Panini wrote 3,959 rules that generate all of Sanskrit.',
+   'Modern linguists still study his grammar for its structural elegance.',
+   'He compressed more information into less space than anyone before him.'],
+
+  ['chanakya-empire','चाणक्य',           'cāṇakya',         'the teacher who built an empire — and then dissolved his role in it',
+   'Chanakya built Chandragupta\'s empire from nothing.',
+   'When the empire was secure, he stepped back completely.',
+   'He returned to being a simple teacher and wrote the Arthashastra.',
+   'The one who builds for others can walk away from what they built.'],
+
+  ['vatsyayana-rasa','वात्स्यायन',        'vātsyāyana',      'the author who understood desire as a path, not a problem',
+   'The Kamasutra is not what most people think it is.',
+   'Vatsyayana wrote one chapter on union and many on conduct, speech, and love.',
+   'He treated desire with the same precision as any other dharma.',
+   'What is approached with understanding becomes a path.'],
+
+  ['varahamihira',  'वराहमिहिर',         'varāhamihira',    'the astronomer who bridged science and symbol',
+   'Varahamihira worked in the court of Chandragupta the Second.',
+   'He wrote on astronomy, astrology, natural omens, and architecture.',
+   'He believed the sky and the earth are in constant conversation.',
+   'The ancient scientist was also the ancient poet.'],
+
+  ['charaka-life',  'चरक',               'caraka',          'the physician who defined what medicine is for',
+   'Charaka said: the purpose of medicine is not to cure — it is to protect life.',
+   'The Charaka Samhita opens with that premise.',
+   'Health is not the absence of disease. It is balance across four dimensions.',
+   'He began with purpose before he described method.'],
+
+  ['parikshit-arjuna','परीक्षित्-अर्जुन','parīkṣit-arjuna',  'the grandson who showed what the Mahabharata produced',
+   'Arjuna was the warrior. Parikshit was his grandson.',
+   'The lineage survived the war in him alone.',
+   'He ruled for sixty years — and ended his reign by seeking liberation.',
+   'The fruit of a great story is a person who lived it differently.'],
+
+  ['kurukshetra-first','कुरुक्षेत्र — प्रथम दिवस','kurukṣetra — prathama divasa','what happened in the first moments before the war began',
+   'The armies were arrayed. The conches were raised.',
+   'Then Arjuna looked across at his teachers, grandfathers, and cousins.',
+   'He sat down. Put down his bow. And began to speak.',
+   'The Bhagavad Gita begins not with wisdom — but with collapse.'],
+
+  ['mahabharat-q-b3','महाभारत का प्रश्न','mahābhārata kā praśna','the question the epic answers — across 100,000 verses',
+   'What is the highest dharma?',
+   'The Mahabharata returns to this question from every angle.',
+   'Its answer changes every time you read it.',
+   'That is not inconsistency — that is the nature of dharma.'],
+
+  ['forest-wisdom', 'वन-पर्व का ज्ञान',  'vana-parva kā jñāna','the thirteen years the Pandavas spent learning before the war',
+   'The Pandavas spent thirteen years in exile.',
+   'Not just suffering — Arjuna trained. Yudhisthira studied.',
+   'Bhima learned. Nakula and Sahadeva prepared.',
+   'Defeat is only preparation if you use the time.'],
+
+  ['draupadi-question','द्रौपदी का प्रश्न','draupadī kā praśna','the question she asked that no one could answer',
+   'Draupadi asked the assembly: can you bet someone you have already lost?',
+   'No one answered. The blind king was silent.',
+   'The best question in the Mahabharata was asked by the woman who was most wronged.',
+   'When justice fails, it is often the witness who names it.'],
+
+  ['second-sunrise', 'पुनः सूर्योदय',    'punaḥ sūryodaya', 'the stories in Sanskrit where redemption is never handed over — it is earned',
+   'Sanskrit is not sentimental about second chances.',
+   'Redemption requires changed action — not just changed feeling.',
+   'Valmiki. Angulimala. Vibhishana. Each earned their return.',
+   'The door is always open. Walking through it is the work.'],
+].map(r);
+
+// ─────────────────────────────────────────────
+// BATCH 3 SCHEDULE — 90 days using only B3 content
+// Pattern per 3 days: [Word+Grammar] [Grammar+Myth] [Myth+Word]
+// ─────────────────────────────────────────────
+function buildBatch3Schedule() {
+  const schedule = [];
+  let wi = 0, gi = 0, mi = 0;
+  for (let d = 1; d <= 90; d++) {
+    const mod = (d - 1) % 3;
+    let reel1, reel2;
+    if (mod === 0) {
+      reel1 = { type: 'word',    data: WORDS_B3[wi++ % WORDS_B3.length]       };
+      reel2 = { type: 'grammar', data: GRAMMAR_B3[gi++ % GRAMMAR_B3.length]   };
+    } else if (mod === 1) {
+      reel1 = { type: 'grammar', data: GRAMMAR_B3[gi++ % GRAMMAR_B3.length]   };
+      reel2 = { type: 'myth',    data: MYTHS_B3[mi++ % MYTHS_B3.length]       };
+    } else {
+      reel1 = { type: 'myth',    data: MYTHS_B3[mi++ % MYTHS_B3.length]       };
+      reel2 = { type: 'word',    data: WORDS_B3[wi++ % WORDS_B3.length]        };
+    }
+    schedule.push({ day: d, reel1, reel2 });
+  }
+  return schedule;
+}
+
+module.exports = { WORDS, GRAMMAR, MYTHS, buildSchedule, buildBatch2Schedule, WORDS_B3, GRAMMAR_B3, MYTHS_B3, buildBatch3Schedule };
